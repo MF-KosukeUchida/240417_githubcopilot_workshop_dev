@@ -25,3 +25,16 @@ Thumbs.db
 
 # Flask
 instance/
+pomodoro/instance/
+
+# Test Coverage
+.coverage
+coverage/
+htmlcov/
+
+# Vitest
+.vitest/
+
+# Environment
+.env
+.env.local
