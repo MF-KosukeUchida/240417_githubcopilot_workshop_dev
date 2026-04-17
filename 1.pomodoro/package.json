@@ -1,0 +1,19 @@
+{
+  "name": "pomodoro-timer",
+  "version": "0.1.0",
+  "description": "Pomodoro Timer Web Application",
+  "type": "module",
+  "main": "static/js/app.js",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
+  },
+  "keywords": ["pomodoro", "timer", "productivity"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "vitest": "^1.6.0",
+    "@vitest/coverage-v8": "^1.6.0"
+  }
+}

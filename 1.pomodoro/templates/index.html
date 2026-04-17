@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ポモドーロタイマー</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <!-- ウィンドウバー -->
+            <div class="window-bar">
+                <span class="window-title">ポモドーロタイマー</span>
+                <div class="window-controls">
+                    <button class="window-btn" aria-label="minimize">−</button>
+                    <button class="window-btn" aria-label="maximize">□</button>
+                    <button class="window-btn close" aria-label="close">✕</button>
+                </div>
+            </div>
+
+            <!-- メインコンテンツ -->
+            <div class="content">
+                <!-- ステータス表示 -->
+                <div class="status">
+                    <span id="phaseLabel" class="status-label">作業中</span>
+                </div>
+
+                <!-- タイマー表示（SVGプログレス付き） -->
+                <div class="timer-section">
+                    <!-- 円形プログレスバー -->
+                    <svg
+                        class="progress-circle"
+                        width="200"
+                        height="200"
+                        viewBox="0 0 200 200"
+                        id="progressSvg"
+                    >
+                        <!-- 背景リング（グレー） -->
+                        <circle
+                            cx="100"
+                            cy="100"
+                            r="90"
+                            fill="none"
+                            stroke="#e0e0e0"
+                            stroke-width="16"
+                        />
+                        <!-- プログレスリング（紫） -->
+                        <circle
+                            id="progressRing"
+                            cx="100"
+                            cy="100"
+                            r="90"
+                            fill="none"
+                            stroke="#6366f1"
+                            stroke-width="16"
+                            stroke-dasharray="565.49 565.49"
+                            stroke-dashoffset="565.49"
+                            stroke-linecap="round"
+                            transform="rotate(-90 100 100)"
+                        />
+                    </svg>
+
+                    <!-- 中央タイマー表示 -->
+                    <div class="timer-display">
+                        <span id="timerText" class="timer-time">25:00</span>
+                    </div>
+                </div>
+
+                <!-- ボタングループ -->
+                <div class="button-group">
+                    <button id="startBtn" class="btn btn-primary">開始</button>
+                    <button id="resetBtn" class="btn btn-secondary">リセット</button>
+                </div>
+
+                <!-- 今日の進捗カード -->
+                <div class="progress-card">
+                    <h3 class="progress-card-title">今日の進捗</h3>
+                    <div class="progress-stats">
+                        <div class="stat-item">
+                            <div class="stat-number" id="completedCount">4</div>
+                            <div class="stat-label">完了</div>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <div class="stat-time" id="focusMinutes">1時間40分</div>
+                            <div class="stat-label">集中時間</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ES Module として app.js を読み込む（import で依存を解決） -->
+    <script type="module" src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
